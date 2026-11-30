@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import sys
 import unicodedata
+from enum import Enum, auto
 from pathlib import Path
 
 # Unicode Code Point Ranges
@@ -34,16 +35,16 @@ Modes:
   [<chars>...] [<codes>...] [<names>...]
     Search for Unicode info exactly matching <chars>, <codes>, or <names>.
     <chars> must be Unicode characters.
-    <codes> can be specified as binary (0b...), octal (0o...), decimal, or hexadecimal (0x...), \
-ranging from 0x0 to 0x10ffff.
+    <codes> can be specified as binary (0b...), octal (0o...), decimal, or hexadecimal (0x...),
+    ranging from 0x0 to 0x10ffff, including surrogates (0xd800–0xdfff).
     <names> can be specified as uppercase or lowercase.
     e.g. ./{filename} Ͱ 0x370 'GREEK CAPITAL LETTER HETA'
          ./{filename} Ͱ 880 'greek capital letter heta'
     
   -code <code-start> <code-end>
     Search for Unicode info within the range from <code-start> to <code-end>.
-    A dash (-) in <code-start> denotes the minimum Unicode code point (0x0),
-    and a dash (-) in <code-end> denotes the maximum Unicode code point (0x10ffff).
+    A single dash (-) in <code-start> denotes the minimum Unicode code point (0x0),
+    and a single dash (-) in <code-end> denotes the maximum Unicode code point (0x10ffff).
     e.g. ./{filename} -code 0x0 0x7f
          ./{filename} -code - -
      
@@ -53,6 +54,12 @@ ranging from 0x0 to 0x10ffff.
          ./{filename} -name greek\
 """
     print(usage, file=sys.stderr)
+
+
+class SearchMode(Enum):
+    GENERAL = auto()
+    CODE_RANGE = auto()
+    NAME_SUBSTRING = auto()
 
 
 def is_code_point(code: int) -> bool:

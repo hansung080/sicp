@@ -16,6 +16,7 @@ Implementations of Structure and Interpretation of Computer Programs (2/E) in mu
 | π      | U+03C0     | GREEK SMALL LETTER PI      | Pi                                        |
 | φ      | U+03C6     | GREEK SMALL LETTER PHI     | The golden ratio                          |
 | ψ      | U+03C8     | GREEK SMALL LETTER PSI     | The golden ratio conjugate                |
+| –      | U+2013     | EN DASH                    | Range                                     |
 | ↦      | U+21A6     | RIGHTWARDS ARROW FROM BAR  | Maplet arrow, maps to, lambda abstraction |
 | ∈      | U+2208     | ELEMENT OF                 | An element of                             |
 | ∏      | U+220F     | N-ARY PRODUCT              | Product                                   |
