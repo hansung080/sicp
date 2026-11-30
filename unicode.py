@@ -51,8 +51,8 @@ Modes:
   -name <name-substring>
     Search for Unicode info matching <name-substring>.
     e.g. ./{filename} -name GREEK
-         ./{filename} -name greek\
-"""
+         ./{filename} -name greek"""
+
     print(usage, file=sys.stderr)
 
 
