@@ -19,10 +19,10 @@ from pathlib import Path
 #   Rust `String` stores valid UTF-8, which can encode only Unicode scalar values, excluding surrogate code points.
 #   Python `str` is a sequence of Unicode code points, including surrogate code points.
 #
-MIN_CODE_POINT = 0x0
-MAX_CODE_POINT = 0x10ffff
-MIN_SURROGATE = 0xd800
-MAX_SURROGATE = 0xdfff
+MIN_CODE = 0x0
+MAX_CODE = 0x10ffff
+MIN_SURROGATE_CODE = 0xd800
+MAX_SURROGATE_CODE = 0xdfff
 
 
 def print_usage() -> None:
@@ -46,6 +46,7 @@ Modes:
     A single dash (-) in <code-start> denotes the minimum Unicode code point (0x0),
     and a single dash (-) in <code-end> denotes the maximum Unicode code point (0x10ffff).
     e.g. ./{filename} -code 0x0 0x7f
+         ./{filename} -code 0 127
          ./{filename} -code - -
      
   -name <name-substring>
@@ -62,30 +63,28 @@ class SearchMode(Enum):
     NAME_SUBSTRING = auto()
 
 
-def is_code_point(code: int) -> bool:
-    return MIN_CODE_POINT <= code <= MAX_CODE_POINT
+def is_code(n: int) -> bool:
+    return MIN_CODE <= n <= MAX_CODE
 
 
-def is_surrogate(code: int) -> bool:
-    return MIN_SURROGATE <= code <= MAX_SURROGATE
+def is_char(s: str) -> bool:
+    return isinstance(s, str) and len(s) == 1
 
 
-def is_scalar_value(code: int) -> bool:
-    return (
-        is_code_point(code)
-        and not is_surrogate(code)
-    )
+def is_surrogate_code(n: int) -> bool:
+    return MIN_SURROGATE_CODE <= n <= MAX_SURROGATE_CODE
 
 
-def is_char(char: str) -> bool:
-    return isinstance(char, str) and len(char) == 1
+def is_surrogate_char(s: str) -> bool:
+    return is_char(s) and is_surrogate_code(ord(s))
 
 
-def is_scalar(char: str) -> bool:
-    return (
-        is_char(char)
-        and not is_surrogate(ord(char))
-    )
+def is_scalar_code(n: int) -> bool:
+    return is_code(n) and not is_surrogate_code(n)
+
+
+def is_scalar_char(s: str) -> bool:
+    return is_char(s) and not is_surrogate_code(ord(s))
 
 
 def main() -> None:
