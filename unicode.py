@@ -26,6 +26,9 @@ MAX_CODE = 0x10ffff
 MIN_SURROGATE_CODE = 0xd800
 MAX_SURROGATE_CODE = 0xdfff
 
+S_RESET = "\x1b[0m"
+S_RED_BOLD = "\x1b[1;31m"
+
 
 def print_usage() -> None:
     filename = Path(__file__).name
@@ -118,20 +121,44 @@ class Args:
 
         match args[0]:
             case "-code":
-                return cls(mode=Args.CodeRange(start=0, end=0))
+                if len(args) != 3:
+                    raise ValueError(f"invalid number of arguments for -code <start> <end>")
+
+                if args[1] == "-":
+                    start = MIN_CODE
+                elif (start := to_int(args[1])) is not None:
+                    if start < MIN_CODE:
+                        start = MIN_CODE
+                else:
+                    raise ValueError(f"invalid integer '{args[1]}'")
+
+                if args[2] == "-":
+                    end = MAX_CODE
+                elif (end := to_int(args[2])) is not None:
+                    if end > MAX_CODE:
+                        end = MAX_CODE
+                else:
+                    raise ValueError(f"invalid integer '{args[2]}'")
+
+                return cls(mode=Args.CodeRange(start=start, end=end))
             case "-name":
-                return cls(mode=Args.NameSubstring(substring=""))
+                if len(args) != 2:
+                    raise ValueError(f"invalid number of arguments for -name <substring>")
+                return cls(mode=Args.NameSubstring(substring=args[1]))
             case _:
                 codes = []
                 for arg in args:
                     if is_char(arg):
                         codes.append(ord(arg))
-                    elif (num := to_int(arg)) is not None:
-                        if not is_code(num):
+                    elif (code := to_int(arg)) is not None:
+                        if not is_code(code):
                             raise ValueError(f"code {arg} out of range {MIN_CODE:#x}–{MAX_CODE:#x} ({MIN_CODE}–{MAX_CODE})")
-                        codes.append(num)
+                        codes.append(code)
                     else:
-                        pass
+                        try:
+                            codes.append(ord(unicodedata.lookup(arg)))
+                        except KeyError:
+                            raise ValueError(f"unknown name '{arg}'")
                 return cls(mode=Args.ExactMatch(codes=codes))
 
     @classmethod
@@ -142,7 +169,7 @@ class Args:
             if str(e) == "no arguments":
                 print_usage()
             else:
-                print(f"error: {e}", file=sys.stderr)
+                print(f"{S_RED_BOLD}error{S_RESET}: {e}", file=sys.stderr)
             sys.exit(1)
 
 
