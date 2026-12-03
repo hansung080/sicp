@@ -83,7 +83,7 @@ def is_scalar_char(s: str) -> bool:
     return is_char(s) and not is_surrogate_code(ord(s))
 
 
-def parse_int(s: str) -> int | None:
+def to_int(s: str) -> int | None:
     try:
         return int(s, 0)
     except ValueError:
@@ -126,7 +126,7 @@ class Args:
                 for arg in args:
                     if is_char(arg):
                         codes.append(ord(arg))
-                    elif (num := parse_int(arg)) is not None:
+                    elif (num := to_int(arg)) is not None:
                         if not is_code(num):
                             raise ValueError(f"code {arg} out of range {MIN_CODE:#x}–{MAX_CODE:#x} ({MIN_CODE}–{MAX_CODE})")
                         codes.append(num)
