@@ -34,7 +34,7 @@ def print_usage() -> None:
     filename = Path(__file__).name
     usage = f"""\
 Usage:
-  ./{filename} [<mode>] <arguments>...
+  {filename} [<mode>] <arguments>...
 
 Modes:
   [<chars>...] [<codes>...] [<names>...]
@@ -43,21 +43,21 @@ Modes:
     <codes> can be specified as binary (0b...), octal (0o...), decimal, or hexadecimal (0x...),
     ranging from {MIN_CODE:#x} to {MAX_CODE:#x}, including surrogates ({MIN_SURROGATE_CODE:#x}–{MAX_SURROGATE_CODE:#x}).
     <names> can be specified as uppercase or lowercase.
-    e.g. ./{filename} Ͱ 0x370 'GREEK CAPITAL LETTER HETA'
-         ./{filename} Ͱ 880 'greek capital letter heta'
+    e.g. {filename} Ͱ 0x370 'GREEK CAPITAL LETTER HETA'
+         {filename} Ͱ 880 'greek capital letter heta'
     
   -code <start> <end>
-    Search for Unicode info within the range from <start> to <end>.
+    Search for Unicode info within the range from <start> to <end> (inclusive).
     A single dash (-) in <start> denotes the minimum Unicode code point ({MIN_CODE:#x}),
     and a single dash (-) in <end> denotes the maximum Unicode code point ({MAX_CODE:#x}).
-    e.g. ./{filename} -code 0x0 0x7f
-         ./{filename} -code 0 127
-         ./{filename} -code - -
+    e.g. {filename} -code 0x0 0x7f
+         {filename} -code 0 127
+         {filename} -code - -
      
   -name <substring>
     Search for Unicode info matching <substring>.
-    e.g. ./{filename} -name GREEK
-         ./{filename} -name greek"""
+    e.g. {filename} -name GREEK
+         {filename} -name greek"""
 
     print(usage, file=sys.stderr)
 
@@ -106,7 +106,7 @@ class Args:
     @dataclass(frozen=True)
     class CodeRange:
         start: int
-        end: int
+        end: int  # inclusive
 
     @dataclass(frozen=True)
     class NameSubstring:
@@ -148,7 +148,7 @@ class Args:
             case "-name":
                 if len(args) != 2:
                     raise ArgumentError("invalid number of arguments for -name <substring>")
-                return cls(mode=Args.NameSubstring(substring=args[1]))
+                return cls(mode=Args.NameSubstring(substring=args[1].upper()))
             case _:
                 codes = []
                 for arg in args:
@@ -177,10 +177,69 @@ class Args:
             sys.exit(1)
 
 
+SURROGATE_CHAR = "<surrogate>"
+NO_NAME = "<no name>"
+
+
+def to_char(code: int) -> str:
+    if is_surrogate_code(code):
+        return SURROGATE_CHAR
+    else:
+        return chr(code)
+
+
+def to_code_str(code: int) -> str:
+    return f"U+{code:04X} ({code})"
+
+
+def to_name(code: int) -> str:
+    try:
+        return unicodedata.name(chr(code))
+    except ValueError:
+        return NO_NAME
+
+
+CHAR_HEADER = "CHAR"
+CODE_HEADER = "CODE"
+NAME_HEADER = "NAME"
+
+CHAR_WIDTH = max(len(CHAR_HEADER), len(SURROGATE_CHAR)) + 2
+CODE_WIDTH = max(len(CODE_HEADER), len(to_code_str(MAX_CODE))) + 2
+
+
+def print_header() -> None:
+    print(f"{CHAR_HEADER:<{CHAR_WIDTH}}{CODE_HEADER:<{CODE_WIDTH}}{NAME_HEADER}")
+
+
+def print_unicode(code: int) -> None:
+    print(f"{to_char(code):<{CHAR_WIDTH}}{to_code_str(code):<{CODE_WIDTH}}{to_name(code)}")
+
+
 def main() -> None:
     args = Args.from_argv_or_exit(sys.argv)
-    print(args)
+    print_header()
+
+    match args.mode:
+        case Args.ExactMatch(codes):
+            for code in codes:
+                print_unicode(code)
+        case Args.CodeRange(start, end):
+            for code in range(start, end + 1):
+                print_unicode(code)
+        case Args.NameSubstring(substring):
+            for code in range(MIN_CODE, MAX_CODE + 1):
+                try:
+                    name = unicodedata.name(chr(code))
+                except ValueError:
+                    continue
+                if substring in name:
+                    print_unicode(code)
+        case _:
+            raise AssertionError(f"unexpected mode {args.mode!r}")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except BrokenPipeError:
+        sys.stdout = None  # Prevent another error during interpreter shutdown.
