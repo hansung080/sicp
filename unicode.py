@@ -122,7 +122,7 @@ class Args:
         match args[0]:
             case "-code":
                 if len(args) != 3:
-                    raise ValueError(f"invalid number of arguments for -code <start> <end>")
+                    raise ValueError("invalid number of arguments for -code <start> <end>")
 
                 if args[1] == "-":
                     start = MIN_CODE
@@ -130,7 +130,7 @@ class Args:
                     if start < MIN_CODE:
                         start = MIN_CODE
                 else:
-                    raise ValueError(f"invalid integer '{args[1]}'")
+                    raise ValueError(f"invalid integer {args[1]!r}")
 
                 if args[2] == "-":
                     end = MAX_CODE
@@ -138,12 +138,12 @@ class Args:
                     if end > MAX_CODE:
                         end = MAX_CODE
                 else:
-                    raise ValueError(f"invalid integer '{args[2]}'")
+                    raise ValueError(f"invalid integer {args[2]!r}")
 
                 return cls(mode=Args.CodeRange(start=start, end=end))
             case "-name":
                 if len(args) != 2:
-                    raise ValueError(f"invalid number of arguments for -name <substring>")
+                    raise ValueError("invalid number of arguments for -name <substring>")
                 return cls(mode=Args.NameSubstring(substring=args[1]))
             case _:
                 codes = []
@@ -158,7 +158,7 @@ class Args:
                         try:
                             codes.append(ord(unicodedata.lookup(arg)))
                         except KeyError:
-                            raise ValueError(f"unknown name '{arg}'")
+                            raise ValueError(f"unknown name {arg!r}")
                 return cls(mode=Args.ExactMatch(codes=codes))
 
     @classmethod
