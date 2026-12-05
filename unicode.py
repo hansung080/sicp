@@ -105,12 +105,12 @@ class Args:
 
     @dataclass(frozen=True)
     class CodeRange:
-        start: int
-        end: int  # inclusive
+        start: int  # inclusive
+        end: int    # inclusive
 
     @dataclass(frozen=True)
     class NameSubstring:
-        substring: str
+        substring: str  # uppercase
 
     # Without the `Args.` prefix, Mypy reports no errors, but IntelliJ IDEA reports an error.
     type Mode = Args.ExactMatch | Args.CodeRange | Args.NameSubstring
