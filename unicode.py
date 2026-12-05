@@ -93,6 +93,10 @@ def to_int(s: str) -> int | None:
         return None
 
 
+class ArgumentError(ValueError):
+    pass
+
+
 @dataclass(frozen=True)
 class Args:
     @dataclass(frozen=True)
@@ -117,12 +121,12 @@ class Args:
     def from_argv(cls, argv: Sequence[str]) -> Self:
         args = argv[1:]
         if not args:
-            raise ValueError("no arguments")
+            raise ArgumentError("no arguments")
 
         match args[0]:
             case "-code":
                 if len(args) != 3:
-                    raise ValueError("invalid number of arguments for -code <start> <end>")
+                    raise ArgumentError("invalid number of arguments for -code <start> <end>")
 
                 if args[1] == "-":
                     start = MIN_CODE
@@ -130,7 +134,7 @@ class Args:
                     if start < MIN_CODE:
                         start = MIN_CODE
                 else:
-                    raise ValueError(f"invalid integer {args[1]!r}")
+                    raise ArgumentError(f"invalid integer {args[1]!r}")
 
                 if args[2] == "-":
                     end = MAX_CODE
@@ -138,12 +142,12 @@ class Args:
                     if end > MAX_CODE:
                         end = MAX_CODE
                 else:
-                    raise ValueError(f"invalid integer {args[2]!r}")
+                    raise ArgumentError(f"invalid integer {args[2]!r}")
 
                 return cls(mode=Args.CodeRange(start=start, end=end))
             case "-name":
                 if len(args) != 2:
-                    raise ValueError("invalid number of arguments for -name <substring>")
+                    raise ArgumentError("invalid number of arguments for -name <substring>")
                 return cls(mode=Args.NameSubstring(substring=args[1]))
             case _:
                 codes = []
@@ -152,20 +156,20 @@ class Args:
                         codes.append(ord(arg))
                     elif (code := to_int(arg)) is not None:
                         if not is_code(code):
-                            raise ValueError(f"code {arg} out of range {MIN_CODE:#x}–{MAX_CODE:#x} ({MIN_CODE}–{MAX_CODE})")
+                            raise ArgumentError(f"code {arg} out of range {MIN_CODE:#x}–{MAX_CODE:#x} ({MIN_CODE}–{MAX_CODE})")
                         codes.append(code)
                     else:
                         try:
                             codes.append(ord(unicodedata.lookup(arg)))
                         except KeyError:
-                            raise ValueError(f"unknown name {arg!r}")
+                            raise ArgumentError(f"unknown name {arg!r}")
                 return cls(mode=Args.ExactMatch(codes=codes))
 
     @classmethod
     def from_argv_or_exit(cls, argv: Sequence[str]) -> Self:
         try:
             return cls.from_argv(argv)
-        except ValueError as e:
+        except ArgumentError as e:
             if str(e) == "no arguments":
                 print_usage()
             else:
