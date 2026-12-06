@@ -2,9 +2,10 @@
 
 ;; Repeated
 ;;
-;;   repeated(f, n) = x ↦ f^n(x)
+;;   repeated(f, n) = f ∘ f ∘ ... ∘ f
+;;                  = x ↦ f^n(x)
 ;;                  = x ↦ f(f(...f(x)))
-;;                    (n is the number of compositions of f such that n > 0)
+;;                    (n is the number of occurrences of f, where n > 0)
 ;;
 ;; Recursive Process
 (define (repeated1 f n)

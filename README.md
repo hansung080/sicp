@@ -21,6 +21,7 @@ Implementations of Structure and Interpretation of Computer Programs (2/E) in mu
 | ∈      | U+2208     | ELEMENT OF                 | An element of                             |
 | ∏      | U+220F     | N-ARY PRODUCT              | Product                                   |
 | ∑      | U+2211     | N-ARY SUMMATION            | Summation                                 |
+| ∘      | U+2218     | RING OPERATOR              | Function composition                      |
 | ∞      | U+221E     | INFINITY                   | Infinity                                  |
 | ∣      | U+2223     | DIVIDES                    | Divides                                   |
 | ∫      | U+222B     | INTEGRAL                   | Integral                                  |
