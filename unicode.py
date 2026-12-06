@@ -131,14 +131,14 @@ class Args:
                 if args[1] == "-":
                     start = MIN_CODE
                 elif (code := to_int(args[1])) is not None:
-                    start = MIN_CODE if code < MIN_CODE else code
+                    start = max(code, MIN_CODE)
                 else:
                     raise ArgumentError(f"invalid integer {args[1]!r}")
 
                 if args[2] == "-":
                     end = MAX_CODE
                 elif (code := to_int(args[2])) is not None:
-                    end = MAX_CODE if code > MAX_CODE else code
+                    end = min(code, MAX_CODE)
                 else:
                     raise ArgumentError(f"invalid integer {args[2]!r}")
 
