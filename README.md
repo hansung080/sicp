@@ -63,4 +63,5 @@ Implementations of Structure and Interpretation of Computer Programs (2/E) in mu
 | polynomial-roots              | scm      |
 | double                        | scm      |
 | compose                       | scm      |
+| repeated                      | scm      |
 | nth-root                      | scm      |
