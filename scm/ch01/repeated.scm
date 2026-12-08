@@ -3,7 +3,8 @@
 
 ;; Repeated
 ;;
-;;   repeated(f, n) = f ∘ f ∘ ... ∘ f
+;;   repeated(f, n) = f^n
+;;                  = f ∘ f ∘ ... ∘ f
 ;;                  = x ↦ f^n(x)
 ;;                  = x ↦ f(f(...f(x)))
 ;;                    (n is the number of occurrences of f, where n >= 0)

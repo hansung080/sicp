@@ -65,4 +65,5 @@ Implementations of Structure and Interpretation of Computer Programs (2/E) in mu
 | double                        | scm      |
 | compose                       | scm      |
 | repeated                      | scm      |
+| smooth                        | scm      |
 | nth-root                      | scm      |
