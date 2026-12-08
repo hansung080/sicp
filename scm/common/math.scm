@@ -133,8 +133,9 @@
 (define (cube x)
   (* x x x))
 
-(define (average x y)
-  (/ (+ x y) 2))
+(define (average first . rest)
+  (/ (+ first (apply + rest))
+     (+ 1 (length rest))))
 
 ;; Check whether `divisor` divides `dividend` (i.e. divisor ∣ dividend).
 (define (divides? divisor dividend)

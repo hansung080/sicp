@@ -259,11 +259,11 @@
 
 (test "average"
       (lambda ()
-        (assert-eq (average 0 0) 0)
-        (assert-eq (average 1 3) 2)
-        (assert-eq (average -1 -3) -2)
-        (assert-eq (average 1.5 3.5) 2.5)
-        (assert-eq (average -1.5 -3.5) -2.5)))
+        (assert-eq (average 2) 2)
+        (assert-eq (average 2 4) 3)
+        (assert-eq (average 2 4 6) 4)
+        (assert-eq (average 2 4 6 8) 5)
+        (assert-eq (average 2.5 4.5 6.5 8.5) 5.5)))
 
 (test "divides?"
       (lambda ()
