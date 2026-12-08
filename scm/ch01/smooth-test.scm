@@ -5,10 +5,11 @@
       (lambda ()
         ;; smooth(x ↦ x + 1) = x ↦ [{(x - Δx) + 1} + (x + 1) + {(x + Δx) + 1}] / 3
         ;;                   = x ↦ x + 1
-        (assert-eq ((smooth-nth inc 1) 10) 11.0)
+        (assert-eq ((smooth inc) 10) 11.0)
         ;; smooth(x ↦ x^2) = x ↦ {(x - Δx)^2 + x^2 + (x + Δx)^2} / 3
         ;;                 = x ↦ x^2 + (2/3)(Δx)^2
-        (assert-eq ((smooth-nth square 1) 10) 100.00000000006666)))
+        (assert-eq ((smooth square) 10) 100.00000000006666)
+        (assert-eq ((smooth square) 5) 25.000000000066663)))
 
 (test "smooth-nth"
       (lambda ()
