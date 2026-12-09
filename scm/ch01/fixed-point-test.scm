@@ -8,9 +8,10 @@
                1.0))
 
 (define (cbrt0 x)
-  (fixed-point (lambda (y) (/ (+ (/ x (square y))
-                                 (* 2 y))
-                              3))
+  (fixed-point (lambda (y)
+                 (/ (+ (/ x (square y))
+                       (* 2 y))
+                    3))
                1.0))
 
 ;; Golden Ratio (φ)

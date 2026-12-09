@@ -51,8 +51,9 @@
 ;;       It may be a local maximum, local minimum, or saddle point.
 ;;
 (define (newton-transform f)
-  (lambda (x) (- x (/ (f x)
-                      ((deriv f) x)))))
+  (lambda (x)
+    (- x (/ (f x)
+            ((deriv f) x)))))
 
 (define (newton-method f guess)
   (fixed-point (newton-transform f) guess))

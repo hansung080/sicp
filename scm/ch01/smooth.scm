@@ -6,7 +6,10 @@
 ;;
 (define (smooth f)
   (define dx 0.00001)
-  (lambda (x) (average (f (- x dx)) (f x) (f (+ x dx)))))
+  (lambda (x)
+    (average (f (- x dx))
+             (f x)
+             (f (+ x dx)))))
 
 ;; N-Fold Smooth
 ;;

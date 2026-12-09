@@ -191,8 +191,9 @@
 ;;
 (define (deriv f)
   (define dx 0.00001)
-  (lambda (x) (/ (- (f (+ x dx)) (f x))
-                 dx)))
+  (lambda (x)
+    (/ (- (f (+ x dx)) (f x))
+       dx)))
 
 (define (lshift m n)
   (* m (expt0 2 n)))
