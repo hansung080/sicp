@@ -68,35 +68,35 @@
 ;;       - `fixed-point-rel-err` takes 13 iterations.
 ;;       - `fixed-point-checked` takes 27 iterations.
 ;;
-(define (x-pow-x-root-without-damping1 y)
+(define (x-pow-x-root-without-damp1 y)
   (fixed-point-exact (lambda (x) (/ (log y) (log x)))
                      1.1))
 
-(define (x-pow-x-root-without-damping2 y)
+(define (x-pow-x-root-without-damp2 y)
   (fixed-point-abs-err (lambda (x) (/ (log y) (log x)))
                        1.1))
 
-(define (x-pow-x-root-without-damping3 y)
+(define (x-pow-x-root-without-damp3 y)
   (fixed-point-rel-err (lambda (x) (/ (log y) (log x)))
                        1.1))
 
-(define (x-pow-x-root-without-damping4 y)
+(define (x-pow-x-root-without-damp4 y)
   (fixed-point-checked (lambda (x) (/ (log y) (log x)))
                        1.1))
 
-(define (x-pow-x-root-with-damping1 y)
+(define (x-pow-x-root-with-damp1 y)
   (fixed-point-exact (lambda (x) (average (/ (log y) (log x)) x))
                      1.1))
 
-(define (x-pow-x-root-with-damping2 y)
+(define (x-pow-x-root-with-damp2 y)
   (fixed-point-abs-err (lambda (x) (average (/ (log y) (log x)) x))
                        1.1))
 
-(define (x-pow-x-root-with-damping3 y)
+(define (x-pow-x-root-with-damp3 y)
   (fixed-point-rel-err (lambda (x) (average (/ (log y) (log x)) x))
                        1.1))
 
-(define (x-pow-x-root-with-damping4 y)
+(define (x-pow-x-root-with-damp4 y)
   (fixed-point-checked (lambda (x) (average (/ (log y) (log x)) x))
                        1.1))
 
@@ -166,11 +166,11 @@
 
 (test "x-pow-x-root"
       (lambda ()
-        ; (assert-eq (x-pow-x-root-without-damping1 1000) 4.555535705195127) ; termination failure (2-cycle)
-        (assert-eq (x-pow-x-root-without-damping2 1000) 4.555538934848503)
-        (assert-eq (x-pow-x-root-without-damping3 1000) 4.555552779647764)
-        (assert-eq (x-pow-x-root-without-damping4 1000) 4.555535705195127)
-        (assert-eq (x-pow-x-root-with-damping1 1000) 4.555535705195128)
-        (assert-eq (x-pow-x-root-with-damping2 1000) 4.555536364911781)
-        (assert-eq (x-pow-x-root-with-damping3 1000) 4.55553957996306)
-        (assert-eq (x-pow-x-root-with-damping4 1000) 4.555535705195128)))
+        ; (assert-eq (x-pow-x-root-without-damp1 1000) 4.555535705195127) ; termination failure (2-cycle)
+        (assert-eq (x-pow-x-root-without-damp2 1000) 4.555538934848503)
+        (assert-eq (x-pow-x-root-without-damp3 1000) 4.555552779647764)
+        (assert-eq (x-pow-x-root-without-damp4 1000) 4.555535705195127)
+        (assert-eq (x-pow-x-root-with-damp1 1000) 4.555535705195128)
+        (assert-eq (x-pow-x-root-with-damp2 1000) 4.555536364911781)
+        (assert-eq (x-pow-x-root-with-damp3 1000) 4.55553957996306)
+        (assert-eq (x-pow-x-root-with-damp4 1000) 4.555535705195128)))
