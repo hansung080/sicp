@@ -1,4 +1,6 @@
+(load "../ch01/expt.scm")
 (load "../ch01/newton-method.scm")
+(load "../ch01/repeated.scm")
 
 (define (average-damp f)
   (lambda (x) (average (f x) x)))

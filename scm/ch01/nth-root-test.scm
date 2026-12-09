@@ -86,3 +86,36 @@
         (assert-eq (cbrt-nt 0.000000001) 0.001)
         ; (assert-eq (cbrt-nt 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000) 1e+32) ; termination failure (finite-difference cancellation)
         ))
+
+;; `damps` must satisfy the following condition.
+;;
+;;   damps >= floor{log<2>(n)}
+;;
+(define (nth-root-with-damps x n damps)
+  (fixed-point-of-transform (lambda (y) (/ x (expt_ y (- n 1))))
+                            (repeated average-damp damps)
+                            1.0))
+
+(test "nth-root-with-damps"
+      (lambda ()
+        (assert-eq (nth-root-with-damps (expt_ 2 1) 1 0) 2)
+        (assert-eq (nth-root-with-damps (expt_ 2 2) 2 1) 2.0)
+        (assert-eq (nth-root-with-damps (expt_ 2 3) 3 1) 2.0)
+        ; (assert-eq (nth-root-with-damps (expt_ 2 4) 4 1) 2.0) ; termination failure (insufficient average damping)
+        (assert-eq (nth-root-with-damps (expt_ 2 4) 4 2) 2.0)
+        (assert-eq (nth-root-with-damps (expt_ 2 7) 7 2) 2.0)
+        ; (assert-eq (nth-root-with-damps (expt_ 2 8) 8 2) 2.0) ; termination failure (insufficient average damping)
+        (assert-eq (nth-root-with-damps (expt_ 2 8) 8 3) 2.0)
+        (assert-eq (nth-root-with-damps (expt_ 2 15) 15 3) 2.000000000000001)
+        ; (assert-eq (nth-root-with-damps (expt_ 2 16) 16 3) 2.0) ; termination failure (insufficient average damping)
+        (assert-eq (nth-root-with-damps (expt_ 2 16) 16 4) 2.0)
+        (assert-eq (nth-root-with-damps (expt_ 2 31) 31 4) 2.0000000000000018)
+        ; (assert-eq (nth-root-with-damps (expt_ 2 32) 32 4) 2.0) ; termination failure (insufficient average damping)
+        (assert-eq (nth-root-with-damps (expt_ 2 32) 32 5) 2.0)
+        (assert-eq (nth-root-with-damps (expt_ 2 63) 63 5) 2.0000000000000044)
+        ; (assert-eq (nth-root-with-damps (expt_ 2 64) 64 5) 2.0) ; termination failure (insufficient average damping)
+        (assert-eq (nth-root-with-damps (expt_ 2 64) 64 6) 2.0)
+        (assert-eq (nth-root-with-damps (expt_ 2 127) 127 6) 2.000000000000009)
+        ; (assert-eq (nth-root-with-damps (expt_ 2 128) 128 6) 2.0) ; termination failure (insufficient average damping)
+        (assert-eq (nth-root-with-damps (expt_ 2 128) 128 7) 2.0)
+        (assert-eq (nth-root-with-damps (expt_ 2 255) 255 7) 2.0000000000000187)))
