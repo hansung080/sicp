@@ -87,7 +87,7 @@
         ; (assert-eq (cbrt-nt 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000) 1e+32) ; termination failure (finite-difference cancellation)
         ))
 
-;; `damps` must satisfy the following condition.
+;; `damps` must satisfy the following condition for the fixed-point iteration to converge.
 ;;
 ;;   damps >= floor{log<2>(n)}
 ;;
