@@ -40,3 +40,15 @@
                             1.0))
 
 (define cbrt cbrt-ad)
+
+(define (nth-root-ad x n)
+  (fixed-point-of-transform (lambda (y) (/ x (expt_ y (- n 1))))
+                            (repeated average-damp (floor_ (log n 2)))
+                            1.0))
+
+(define (nth-root-nt x n)
+  (fixed-point-of-transform (lambda (y) (- x (expt_ y n)))
+                            newton-transform
+                            1.0))
+
+(define nth-root nth-root-ad)
