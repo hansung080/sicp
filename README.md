@@ -10,6 +10,7 @@ Implementations of Structure and Interpretation of Computer Programs (2/E) in mu
 
 | Symbol | Code Point | Character Name             | Description                               |
 |--------|------------|----------------------------|-------------------------------------------|
+| ±      | U+00B1     | PLUS-MINUS SIGN            | Plus or minus                             |
 | Δ      | U+0394     | GREEK CAPITAL LETTER DELTA | Increment                                 |
 | Θ      | U+0398     | GREEK CAPITAL LETTER THETA | Order of growth                           |
 | η      | U+03B7     | GREEK SMALL LETTER ETA     | Learning rate                             |

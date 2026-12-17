@@ -6,7 +6,7 @@
 ;; Quadratic Formula
 ;;
 ;;   ax^2 + bx + c = 0  (a != 0)
-;;   -> x = {-b +|- sqrt(b^2 - 4ac)} / (2a)
+;;   -> x = {-b ± sqrt(b^2 - 4ac)} / (2a)
 ;;
 ;;   For the discriminant b^2 - 4ac:
 ;;     discriminant > 0 -> two distinct real roots.
@@ -41,7 +41,7 @@
 ;;           w^3 = 1
 ;;           w^3 - 1 = 0
 ;;           (w - 1)(w^2 + w + 1) = 0
-;;           w = 1 or w = {-1 +|- sqrt(3)i} / 2
+;;           w = 1 or w = {-1 ± sqrt(3)i} / 2
 ;;
 ;;   For the discriminant (q/2)^2 + (p/3)^3:
 ;;     discriminant > 0 -> one real root (x_1) and two conjugate imaginary roots (x_2, x_3).
